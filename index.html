@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filamently — Turn plastic waste into filament</title>
+<meta name="description" content="Filamently is a compact desktop machine that recycles failed 3D prints and plastic scrap into fresh filament.">
+<link rel="icon" href="assets/favicon.png">
+<meta name="theme-color" content="#173F32">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Filamently — Turn plastic waste into filament">
+<meta property="og:description" content="A compact desktop machine that recycles failed 3D prints and plastic scrap into fresh filament.">
+<meta property="og:image" content="/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="glow" id="glow"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#top" class="brand"><img class="l-light" src="assets/logo-cream.png" alt="Filamently"><img class="l-dark" src="assets/logo-dark.png" alt=""></a>
+  <nav>
+    <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#machine">The machine</a><a href="#market">Who it's for</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a>
+  </nav>
+  <a href="#contact" class="btn btn-sm">Join the pilot</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="rings"><i></i><i></i><i></i><i></i></div>
+  <div class="pellets" id="pellets"></div>
+  <div class="hero-copy">
+    <p class="kicker rise" style="--d:.1s">Startup · Desktop filament recycler</p>
+    <h1 id="h1"><span>Turning</span> <span>plastic</span> <span>waste</span><br><em><span>into</span> <span>filament.</span></em></h1>
+    <p class="lead rise" style="--d:.9s">A compact, low-cost machine that melts failed 3D prints and plastic scrap and spools them back into filament, ready to print again.</p>
+    <div class="cta rise" style="--d:1.1s">
+      <a href="#machine" class="btn btn-light">Explore the machine</a>
+      <a href="#how" class="btn btn-ghost">See how it works</a>
+    </div>
+  </div>
+  <div class="hero-stage">
+    <canvas id="heroCanvas"></canvas>
+    <div class="fallback" id="heroFallback" hidden>3D preview needs a browser with WebGL.</div>
+    <div class="hint">Drag to rotate</div>
+  </div>
+  <a href="#problem" class="scroll-cue" aria-label="Scroll"><span></span></a>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Reduce</span><b>♻</b><span>Reuse</span><b>♻</b><span>Recycle</span><b>♻</b><span>Print again</span><b>♻</b>
+    <span>Reduce</span><b>♻</b><span>Reuse</span><b>♻</b><span>Recycle</span><b>♻</b><span>Print again</span><b>♻</b>
+    <span>Reduce</span><b>♻</b><span>Reuse</span><b>♻</b><span>Recycle</span><b>♻</b><span>Print again</span><b>♻</b>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="sec" id="problem">
+  <div class="wrap">
+    <p class="kicker dark reveal">The problem</p>
+    <h2 class="reveal">Every print leaves <em>waste</em> behind.</h2>
+    <p class="sub reveal">Failed prints, supports, brims and test pieces end up in the bin after a single use, while new spools keep getting bought.</p>
+
+    <div class="linear-vs-loop reveal">
+      <div class="lane">
+        <h4>Today: a straight line</h4>
+        <svg viewBox="0 0 520 120" class="flow">
+          <g class="node"><circle cx="50" cy="60" r="30"/><text x="50" y="108">Buy spool</text></g>
+          <g class="node"><circle cx="190" cy="60" r="30"/><text x="190" y="108">Print</text></g>
+          <g class="node bad"><circle cx="330" cy="60" r="30"/><text x="330" y="108">Fail / scrap</text></g>
+          <g class="node bad"><circle cx="470" cy="60" r="30"/><text x="470" y="108">Bin</text></g>
+          <path class="arrow" d="M82 60H156M222 60H296M362 60H436"/>
+          <circle class="runner bad" r="6"><animateMotion dur="4s" repeatCount="indefinite" path="M50 60H470"/></circle>
+          <g class="ico" transform="translate(36 46)"><rect x="0" y="4" width="28" height="22" rx="4"/><rect x="8" y="0" width="12" height="6" rx="2"/></g>
+          <g class="ico" transform="translate(176 46)"><path d="M0 24h28M4 24V10l10-8 10 8v14"/></g>
+          <g class="ico" transform="translate(316 46)"><path d="M2 4l24 22M26 4L2 26"/></g>
+          <g class="ico" transform="translate(456 46)"><path d="M4 6h22M9 6V2h12v4M7 6l2 22h12l2-22"/></g>
+        </svg>
+      </div>
+      <div class="lane good">
+        <h4>With Filamently: a loop</h4>
+        <svg viewBox="0 0 520 120" class="flow">
+          <path class="loop" d="M80 60C80 16 440 16 440 60S80 104 80 60"/>
+          <g class="node"><circle cx="80" cy="60" r="30"/><text x="80" y="108">Print</text></g>
+          <g class="node"><circle cx="260" cy="30" r="30"/><text x="260" y="35" class="in">Collect</text></g>
+          <g class="node good"><circle cx="440" cy="60" r="30"/><text x="440" y="108">Filament</text></g>
+          <circle class="runner" r="6"><animateMotion dur="5s" repeatCount="indefinite" path="M80 60C80 16 440 16 440 60S80 104 80 60"/></circle>
+        </svg>
+      </div>
+    </div>
+
+    <div class="cards3">
+      <article class="card reveal">
+        <svg viewBox="0 0 64 64" class="icon spag"><rect x="6" y="50" width="52" height="5" rx="2"/><path d="M12 48c6-14 14 8 20-8s12 6 18-10" class="squig"/><path d="M20 48c4-10 10-2 14-12" class="squig s2"/></svg>
+        <h3>Failed &amp; leftover prints</h3>
+        <p>Every printer produces failed prints, supports and test pieces. Usually that plastic is thrown away after one use.</p>
+      </article>
+      <article class="card reveal" style="--d:.12s">
+        <svg viewBox="0 0 64 64" class="icon coin"><ellipse cx="32" cy="46" rx="18" ry="6"/><path d="M14 46V34M50 46V34"/><ellipse cx="32" cy="34" rx="18" ry="6"/><circle cx="32" cy="18" r="9" class="spin-coin"/><path d="M32 14v8M29 16h5a2 2 0 010 3h-4a2 2 0 000 3h5" /></svg>
+        <h3>Filament keeps costing</h3>
+        <p>Students, hobbyists and small shops keep buying new spools while their own waste piles up beside the printer.</p>
+      </article>
+      <article class="card reveal" style="--d:.24s">
+        <svg viewBox="0 0 64 64" class="icon fac"><path d="M6 54V28l14 8V28l14 8V20h10v34z"/><path d="M38 20v-8h6v8" class="smoke"/><circle cx="41" cy="8" r="3" class="puff"/><path d="M12 54v-6M24 54v-6" /></svg>
+        <h3>Recycling is out of reach</h3>
+        <p>Industrial recycling is built for factories. Desktop recyclers are often expensive or hard to build and repair.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec how" id="how">
+  <div class="wrap">
+    <p class="kicker reveal">How it works</p>
+    <h2 class="reveal">From scrap to spool in <em>four steps.</em></h2>
+
+    <div class="how-grid">
+      <div class="how-art reveal">
+        <svg viewBox="0 90 900 280" id="process">
+          <defs>
+            <linearGradient id="heat" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E9F4EC"/><stop offset="1" stop-color="#96C8AA"/></linearGradient>
+            <radialGradient id="hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#96C8AA" stop-opacity=".9"/><stop offset="1" stop-color="#96C8AA" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path id="beltPath" class="belt" d="M40 300H560"/>
+          <!-- stage 1 -->
+          <g class="stage s1" transform="translate(40 0)">
+            <rect class="bin" x="30" y="250" width="130" height="50" rx="6"/>
+            <polygon class="scrap" points="50,250 70,222 92,250"/><polygon class="scrap lt" points="84,250 108,216 128,250"/>
+            <polygon class="scrap" points="118,250 134,228 152,250"/><rect class="scrap lt" x="62" y="236" width="26" height="14" rx="3" transform="rotate(-14 75 243)"/>
+            <text x="95" y="338">1 · Collect</text>
+          </g>
+          <!-- stage 2 -->
+          <g class="stage s2" transform="translate(255 0)">
+            <rect class="box" x="0" y="215" width="120" height="85" rx="10"/>
+            <g class="gear g1"><circle cx="38" cy="257" r="20"/><path d="M38 233v-6M38 281v6M14 257h-6M62 257h6M21 240l-4-4M55 274l4 4M55 240l4-4M21 274l-4 4"/></g>
+            <g class="gear g2"><circle cx="82" cy="257" r="20"/><path d="M82 233v-6M82 281v6M58 257h-6M106 257h6M65 240l-4-4M99 274l4 4M99 240l4-4M65 274l-4 4"/></g>
+            <text x="60" y="338">2 · Prepare</text>
+          </g>
+          <!-- stage 3 -->
+          <g class="stage s3" transform="translate(470 0)">
+            <circle class="hglow" cx="70" cy="240" r="70" fill="url(#hg)"/>
+            <rect class="box" x="0" y="215" width="140" height="85" rx="10"/>
+            <rect class="heater" x="32" y="170" width="76" height="52" rx="8" fill="url(#heat)"/>
+            <path class="wave" d="M46 160c-6-8 6-12 0-20M70 160c-6-8 6-12 0-20M94 160c-6-8 6-12 0-20"/>
+            <text x="70" y="338">3 · Melt</text>
+          </g>
+          <!-- strand + spool -->
+          <path id="strand" class="strand" d="M610 222C650 222 664 276 712 276H770"/>
+          <path class="strand flow-dash" d="M610 222C650 222 664 276 712 276H770"/>
+          <g class="stage s4" transform="translate(770 0)">
+            <g class="spool" id="spoolG">
+              <circle class="flange" cx="62" cy="222" r="64"/>
+              <circle class="wound" cx="62" cy="222" r="40"/>
+              <circle class="hub" cx="62" cy="222" r="14"/>
+              <path class="spokes" d="M62 158v36M62 250v36M-2 222h36M90 222h36M17 177l25 25M82 242l25 25M107 177L82 202M42 242l-25 25"/>
+            </g>
+            <text x="62" y="338">4 · Spool</text>
+          </g>
+          <!-- moving pellets -->
+          <g class="pellets-run">
+            <circle r="6" class="pel"><animateMotion dur="5s" begin="0s" repeatCount="indefinite" path="M110 262L330 262L330 262"/></circle>
+            <circle r="5" class="pel lt"><animateMotion dur="5s" begin="1.6s" repeatCount="indefinite" path="M110 262L330 262"/></circle>
+            <circle r="5" class="pel"><animateMotion dur="5s" begin="3.2s" repeatCount="indefinite" path="M110 262L330 262"/></circle>
+            <circle r="4" class="pel lt"><animateMotion dur="3s" begin="0s" repeatCount="indefinite" path="M380 262L540 262"/></circle>
+            <circle r="4" class="pel"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" path="M380 262L540 262"/></circle>
+          </g>
+        </svg>
+      </div>
+
+      <ol class="steps" id="steps">
+        <li class="step reveal active" data-stage="s1"><span>01</span><div><h3>Collect</h3><p>Gather clean failed prints, supports and scraps.</p></div></li>
+        <li class="step reveal" data-stage="s2"><span>02</span><div><h3>Prepare</h3><p>Shred or cut the plastic into small pieces.</p></div></li>
+        <li class="step reveal" data-stage="s3"><span>03</span><div><h3>Melt &amp; extrude</h3><p>A heated block melts the plastic into a thin strand at a controlled temperature.</p></div></li>
+        <li class="step reveal" data-stage="s4"><span>04</span><div><h3>Spool</h3><p>The strand is pulled and wound onto a spool, ready to print.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- MACHINE 3D -->
+<section class="sec dark machine" id="machine">
+  <div class="rings small"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <p class="kicker reveal">The machine</p>
+    <h2 class="reveal">Meet the <em>Filamently</em> recycler.</h2>
+    <div class="machine-grid">
+      <div class="viewer reveal">
+        <canvas id="machineCanvas"></canvas>
+        <div class="fallback" id="machineFallback" hidden>3D preview needs a browser with WebGL.</div>
+        <div class="viewer-tools">
+          <button data-view="overview" class="on">Overview</button>
+          <button data-view="spool">Spool</button>
+          <button data-view="panel">Controls</button>
+          <button data-view="heater">Heater</button>
+          <button data-view="logo">Front</button>
+          <button data-view="top">Top</button>
+        </div>
+        <div class="hint">Drag to rotate · live 3D model</div>
+      </div>
+      <ul class="features">
+        <li data-view="panel" class="reveal"><h4>Digital temperature control</h4><p>Dual display and a dial set the exact melting temperature.</p></li>
+        <li data-view="heater" class="reveal"><h4>Heated extrusion block</h4><p>Metal heater with a thermal sensor keeps the output stable.</p></li>
+        <li data-view="spool" class="reveal"><h4>Gear-driven spooling</h4><p>A printed gear train winds the filament at an even pace.</p></li>
+        <li data-view="logo" class="reveal"><h4>Open, repairable design</h4><p>Screws, printed panels and standard parts, easy to maintain.</p></li>
+        <li data-view="top" class="reveal"><h4>Low build cost</h4><p>Simple electronics and a printed body keep it accessible.</p></li>
+      </ul>
+    </div>
+
+    <div class="gallery">
+      <figure class="reveal"><canvas data-view="logo"></canvas><figcaption>Front · branded body</figcaption></figure>
+      <figure class="reveal" style="--d:.1s"><canvas data-view="spool"></canvas><figcaption>Spool &amp; gear train</figcaption></figure>
+      <figure class="reveal" style="--d:.2s"><canvas data-view="heater"></canvas><figcaption>Heater &amp; controls</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CIRCULAR -->
+<section class="sec circ" id="impact">
+  <div class="wrap two">
+    <div class="loop-art reveal">
+      <img src="assets/icon.png" alt="" class="loop-icon">
+      <div class="orbit"><i></i><i></i><i></i></div>
+    </div>
+    <div>
+      <p class="kicker dark reveal">Impact</p>
+      <h2 class="reveal">Every spool recycled is plastic <em>kept out of the bin.</em></h2>
+      <ul class="ticks">
+        <li class="reveal"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Reduces plastic waste from 3D printing</li>
+        <li class="reveal" style="--d:.08s"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Lowers filament costs for students and small shops</li>
+        <li class="reveal" style="--d:.16s"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Teaches circular-economy thinking, hands-on</li>
+        <li class="reveal" style="--d:.24s"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>Local, repairable hardware instead of imported consumables</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="sec tint" id="market">
+  <div class="wrap">
+    <p class="kicker dark reveal">Who it's for</p>
+    <h2 class="reveal">Built for people who <em>print a lot.</em></h2>
+    <div class="cards4">
+      <article class="card reveal"><svg viewBox="0 0 64 64" class="icon"><path d="M4 24L32 10l28 14-28 14z"/><path d="M16 31v14c0 4 8 8 16 8s16-4 16-8V31"/><path d="M60 24v16"/></svg><h3>Schools &amp; universities</h3><p>Engineering classes and student projects turn waste into learning.</p></article>
+      <article class="card reveal" style="--d:.1s"><svg viewBox="0 0 64 64" class="icon"><path d="M22 6h20M26 6v18L10 52a4 4 0 004 6h36a4 4 0 004-6L38 24V6"/><path d="M18 42h28"/></svg><h3>Makerspaces &amp; fab labs</h3><p>Shared printers make lots of scrap. Recycle it on site.</p></article>
+      <article class="card reveal" style="--d:.2s"><svg viewBox="0 0 64 64" class="icon"><path d="M8 28h48l-4-14H12zM12 28v26h40V28"/><path d="M26 54V40h12v14"/></svg><h3>Small businesses &amp; print farms</h3><p>Cut material costs and the waste you send out.</p></article>
+      <article class="card reveal" style="--d:.3s"><svg viewBox="0 0 64 64" class="icon"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="8"/><path d="M32 10v14M32 40v14M10 32h14M40 32h14"/></svg><h3>Hobbyists &amp; makers</h3><p>An affordable way to reuse prints and experiment with filament.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS MODEL -->
+<section class="sec" id="model">
+  <div class="wrap">
+    <p class="kicker dark reveal">Business model</p>
+    <h2 class="reveal">Four ways <em>Filamently earns.</em></h2>
+    <div class="bm">
+      <div class="bm-card main reveal"><b>01</b><h3>Machine sales</h3><p>Assembled recycler for schools, labs and makers.</p></div>
+      <div class="bm-card reveal" style="--d:.1s"><b>02</b><h3>DIY kits</h3><p>Lower-cost kit with printed parts and electronics.</p></div>
+      <div class="bm-card reveal" style="--d:.2s"><b>03</b><h3>Accessories &amp; spares</h3><p>Nozzles, heater blocks, spools and replacement parts.</p></div>
+      <div class="bm-card reveal" style="--d:.3s"><b>04</b><h3>Recycled filament</h3><p>Branded filament from collected plastic, in a later phase.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="sec dark roadmap" id="roadmap">
+  <div class="wrap">
+    <p class="kicker reveal">Roadmap</p>
+    <h2 class="reveal">From prototype to <em>production.</em></h2>
+    <div class="timeline" id="timeline">
+      <div class="line"><i id="lineFill"></i></div>
+      <div class="ms done"><span class="dot"></span><small>Phase 1</small><h3>Prototype</h3><p>Working recycler built and running.</p></div>
+      <div class="ms"><span class="dot"></span><small>Phase 2</small><h3>Test &amp; refine</h3><p>Pilot with schools and labs, improve reliability.</p></div>
+      <div class="ms"><span class="dot"></span><small>Phase 3</small><h3>Pre-series</h3><p>Small production batch and DIY kit launch.</p></div>
+      <div class="ms"><span class="dot"></span><small>Phase 4</small><h3>Scale</h3><p>Wider distribution and a recycled-filament line.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="sec tint" id="team">
+  <div class="wrap">
+    <p class="kicker dark reveal">The team</p>
+    <h2 class="reveal">The people <em>behind Filamently.</em></h2>
+    <p class="sub reveal">Engineers in robotics, intelligent systems and electronics, guided by academic supervision.</p>
+    <div class="team">
+      <article class="member reveal"><div class="avatar"><span>RN</span></div><small>CEO</small><h3>Raid Amine Necib</h3><p>Robotics and Intelligent Systems Engineer</p></article>
+      <article class="member reveal" style="--d:.1s"><div class="avatar"><span>AS</span></div><small>COO</small><h3>Akrem Senoussi</h3><p>Robotics and Intelligent Systems Engineer</p></article>
+      <article class="member reveal" style="--d:.2s"><div class="avatar"><span>SB</span></div><small>CFO</small><h3>Souha Bsiker</h3><p>Robotics and Intelligent Systems Engineer</p></article>
+      <article class="member reveal" style="--d:.3s"><div class="avatar"><span>YB</span></div><small>CSO</small><h3>Yassine Brahimi</h3><p>Electronics &amp; Implementations Engineer</p></article>
+    </div>
+    <article class="member sup reveal">
+      <div class="avatar"><span>SD</span></div>
+      <div><small>CTO · Academic Supervision</small><h3>Dr. Sara Daas</h3><p>PhD in Medical Electronics</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec cta-sec" id="contact">
+  <div class="wrap two">
+    <div>
+      <p class="kicker dark reveal">Let's talk</p>
+      <h2 class="reveal">Let's build the <em>circular-printing future.</em></h2>
+      <p class="sub reveal">We're looking for partners, pilot users and seed support. Tell us about your lab, school or workshop.</p>
+    </div>
+    <form class="form reveal" id="form">
+      <label>Name<input name="name" required placeholder="Your name"></label>
+      <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+      <label>Message<textarea name="msg" rows="4" placeholder="How would you use Filamently?"></textarea></label>
+      <button class="btn btn-dark" type="submit">Send message</button>
+      <small>Replace <b>hello@filamently.com</b> in app.js with your real address.</small>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <img src="assets/logo-cream.png" alt="Filamently">
+  <p>© 2026 Filamently · Turning plastic waste into filament.</p>
+</footer>
+
+<script src="assets/model.js"></script>
+<script src="viewer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
